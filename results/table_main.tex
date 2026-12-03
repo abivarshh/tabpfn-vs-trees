@@ -1,0 +1,10 @@
+\begin{tabular}{llllll}
+\toprule
+Model & AUC, 250 rows & AUC, 5,000 rows & Macro F1, 5,000 rows & Fit + predict (s), 5,000 rows & German Credit AUC \\
+\midrule
+Logistic regression & 0.838 $\pm$ 0.004 & 0.858 $\pm$ 0.001 & 0.771 $\pm$ 0.001 & 0.6 & 0.812 $\pm$ 0.026 \\
+XGBoost & 0.821 $\pm$ 0.010 & 0.870 $\pm$ 0.001 & 0.781 $\pm$ 0.002 & 13.2 & 0.802 $\pm$ 0.034 \\
+MLP & 0.840 $\pm$ 0.005 & 0.866 $\pm$ 0.001 & 0.779 $\pm$ 0.001 & 14.3 & 0.809 $\pm$ 0.027 \\
+TabPFN v2 & 0.842 $\pm$ 0.007 & 0.873 $\pm$ 0.001 & 0.784 $\pm$ 0.002 & 22.2 & 0.812 $\pm$ 0.025 \\
+\bottomrule
+\end{tabular}

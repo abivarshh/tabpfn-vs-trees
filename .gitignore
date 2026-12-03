@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+.idea/
+data/raw/
+results_soft_run/preds/
+results/preds/
+*.zip
