@@ -48,6 +48,12 @@ def main(argv=None):
 
     C.ensure_dirs()
     rows = pd.read_csv(CORE_CSV).to_dict("records") if CORE_CSV.exists() else []
+    # Keep only finished runs whose saved predictions are present. The repo does
+    # not ship results/preds/, so on a fresh copy every run is re-run instead of
+    # being skipped (which would break the fairness step).
+    rows = [r for r in rows
+            if pred_path(r["dataset"], r["model"], r["n_train"], r["seed"]).exists()
+            and test_path(r["dataset"], r["seed"]).exists()]
     done = {(r["dataset"], r["model"], r["n_train"], r["seed"]) for r in rows}
     print(f"Device: {DEVICE}. {len(done)} runs already in {CORE_CSV.name}.")
     if "tabpfn" in args.models:
